@@ -40,9 +40,22 @@ public class PlayerController : MonoBehaviour
     private void FixedUpdate()
     {
         // Create a 3D movement vector using the X and Y inputs.
-        Vector3 movement = new Vector3 (movementX, 0.0f, movementY);
+        Vector3 movement = new Vector3(movementX, 0.0f, movementY);
 
         // Apply force to the Rigidbody to move the player.
         rb.AddForce(movement * speed);
     }
+
+
+    void OnTriggerEnter(Collider other)
+    {
+        // Check if the object the player collided with has the "Pickup" tag.
+        if (other.gameObject.CompareTag("Pickup"))
+        {
+            // Deactivate the collided object (making it disappear).
+            other.gameObject.SetActive(false);
+        }
+
+    }
+
 }
